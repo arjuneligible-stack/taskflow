@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Personal Planner</title>
+    <link rel="stylesheet" href="style.css">
+
+  <!-- PWA CONFIGURATION -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="icon" type="image/png" href="./icons/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+
+</head>
+<body>
+
+<!-- INTRO SCREEN -->
+<div id="introScreen">
+    <div class="intro-logo">T</div>
+</div>
+
+<div class="app">
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">T</div>
+            <div>
+                <h1>TaskFlow<span>.</span></h1>
+                <p>Personal Productivity Planner</p>
+            </div>
+        </div>
+
+        <div class="today-badge" id="todayLabel"></div>
+    </header>
+
+    <main>
+
+        <section class="welcome">
+            <div>
+                <span class="eyebrow">YOUR WORKSPACE</span>
+                <h2>Manage your productivity.</h2>
+                <p>Plan your tasks, track your progress, achieve your goals.</p>
+            </div>
+        </section>
+
+        <!-- STATISTICS -->
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Total Tasks</span>
+                    <div class="stat-icon blue">▤</div>
+                </div>
+                <h3 id="totalTasks">0</h3>
+                <small>All scheduled tasks</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Completed</span>
+                    <div class="stat-icon green">✓</div>
+                </div>
+                <h3 id="completedTasks">0</h3>
+                <small>Successfully completed</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Remaining</span>
+                    <div class="stat-icon yellow">◷</div>
+                </div>
+                <h3 id="remainingTasks">0</h3>
+                <small>Tasks to be completed</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Progress</span>
+                    <div class="stat-icon purple">↗</div>
+                </div>
+                <h3 id="progressPercent">0%</h3>
+                <div class="progress-track">
+                    <div id="progressFill"></div>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- MAIN CONTENT -->
+
+        <section class="content-grid">
+
+            <!-- CALENDAR -->
+
+            <section class="panel calendar-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">SCHEDULE</span>
+                        <h2>Calendar</h2>
+                    </div>
+
+                    <div class="month-navigation">
+                        <button id="prevMonth">‹</button>
+                        <span id="monthLabel"></span>
+                        <button id="nextMonth">›</button>
+                    </div>
+                </div>
+
+                <div class="weekdays">
+                    <span>MON</span>
+                    <span>TUE</span>
+                    <span>WED</span>
+                    <span>THU</span>
+                    <span>FRI</span>
+                    <span>SAT</span>
+                    <span>SUN</span>
+                </div>
+
+                <div id="calendarGrid" class="calendar-grid"></div>
+
+                <div class="calendar-footer">
+                    <span class="legend-dot"></span>
+                    <span>Scheduled tasks</span>
+                </div>
+
+            </section>
+
+            <!-- TASK LIST -->
+
+            <section class="panel task-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">DAILY ACTIVITY</span>
+                        <h2>My Tasks</h2>
+                    </div>
+                    <span class="task-count" id="dayTaskCount">0 Tasks</span>
+                </div>
+
+                
+<div class="selected-date" id="selectedDateLabel"></div>
+
+<div class="bulk-toolbar">
+    <label class="select-all-label">
+        <input type="checkbox" id="selectAllTasks">
+        Select All
+    </label>
+
+    <span id="selectedCount">0 selected</span>
+
+    <button id="deleteSelectedButton" disabled>
+        Delete Selected
+    </button>
+
+    <button id="deleteAllButton">
+        Clear All
+    </button>
+</div>
+
+<div class="filter-toolbar">
+    <label for="taskStatusFilter">Filter Status:</label>
+
+    <select id="taskStatusFilter">
+        <option value="all">All Tasks</option>
+        <option value="pending">Pending</option>
+        <option value="completed">Completed</option>
+    </select>
+</div>
+
+<ul id="taskList"></ul>
+
+
+            </section>
+
+        </section>
+
+        <!-- ADD TASK -->
+
+        <section class="panel add-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="eyebrow">NEW SCHEDULE</span>
+                    <h2>Create a Task</h2>
+                    <p class="panel-description">
+                        Schedule a task for one day or repeat it daily across a date range.
+                    </p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="taskInput">Task Name</label>
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Example: Learn JavaScript"
+                >
+            </div>
+
+            <div class="date-input-grid">
+
+                <div class="form-group">
+                    <label for="startDate">Start Date</label>
+                    <input type="date" id="startDate">
+                </div>
+
+                <div class="form-group">
+                    <label for="endDate">End Date</label>
+                    <input type="date" id="endDate">
+                </div>
+
+            </div>
+
+            <div class="schedule-info">
+                <span>↻</span>
+                Task akan dibuat setiap hari dalam rentang tanggal tersebut.
+            </div>
+
+            <button id="addButton" class="add-button">
+                + Create Schedule
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Junaa © 2026 · Built for better productivity.
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
